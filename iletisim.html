@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim — Gökhan Atamer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1d1430;--ink:#f3ede0;--soft:#b6abc9;--rule:rgba(243,237,224,.22);--an:#d4c6f3;--line:#e8d6a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover{color:var(--soft)}
+a:focus-visible{outline:2px solid var(--line);outline-offset:3px}
+body{background:radial-gradient(120% 80% at 75% 0%,#3b2868 0%,#22173a 45%,#160f26 100%) fixed #1d1430}
+#sayfa{animation:gir .8s cubic-bezier(.2,.7,.2,1)}
+@keyframes gir{from{transform:translateX(100vw);opacity:0}}
+#gok{position:fixed;inset:0;z-index:0;pointer-events:none}
+#gok span{position:absolute;border-radius:50%;background:#f3ede0}
+#gok .t{animation:pir 4s ease-in-out infinite}
+@keyframes pir{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gok" aria-hidden="true"></div>
+<div id="sayfa" style="padding:0 24px;position:relative;z-index:1">
+
+<style>
+.ust{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:24px 0 0;font-size:13px;color:var(--soft)}
+.ust a:hover{color:var(--ink)}
+.bas{padding:56px 0 0;max-width:900px}
+.bas h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(48px,8.5vw,132px);line-height:1;letter-spacing:-.01em}
+.bas h1 em{color:var(--an)}
+.bas p{margin:24px 0 0;max-width:46ch;font-size:clamp(17px,1.6vw,20px);line-height:1.6;opacity:.88}
+</style>
+<nav class="ust" aria-label="Sayfalar">
+<a href="index.html" class="geç">← başa dön</a>
+<a href="yolculuk.html" class="geç">yolculuğum</a>
+</nav>
+<section class="bas">
+<h1>Bir nokta da <em>sen</em> ol.</h1>
+<p>Her şey içten bir konuşmayla başlar. Bir hayalin varsa, bir şeyle uğraşıyorsan ya da sadece merak ediyorsan, yaz.</p>
+</section>
+
+<style>
+.alan{position:relative;margin:56px 0 0;height:420px;border-radius:24px;border:1px solid var(--rule);background:radial-gradient(60% 70% at 30% 50%,rgba(160,195,255,.08),transparent 70%);cursor:crosshair;overflow:hidden;touch-action:manipulation}
+.alan svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.alan path{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.alan.bagli path{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.45,0,.25,1)}
+.nk{position:absolute;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:#eef4ff;animation:parla 2.6s ease-in-out infinite}
+.nk.sen{background:var(--ink);animation:none;transition:background .8s,box-shadow .8s}
+.alan.bagli .nk.sen{background:#eef4ff;animation:parla 2.6s ease-in-out 1.6s infinite}
+.nk span{position:absolute;left:50%;top:22px;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:nowrap;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:18px}
+@keyframes parla{0%,100%{box-shadow:0 0 12px 3px rgba(160,195,255,.55),0 0 34px 8px rgba(160,195,255,.18)}50%{box-shadow:0 0 22px 8px rgba(185,212,255,.9),0 0 60px 20px rgba(160,195,255,.3)}}
+.ipucu{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:14px;color:var(--soft);pointer-events:none;transition:opacity .6s}
+.birak{position:absolute;right:16px;top:16px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule);background:rgba(255,255,255,.04);color:var(--ink);font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
+.birak:hover{border-color:rgba(200,220,255,.7)}
+.birak:focus-visible{outline:2px solid var(--line);outline-offset:3px}
+@media(max-width:600px){.alan{height:340px}}
+</style>
+<div class="alan" id="alan" role="group" aria-label="Gökyüzüne noktanı bırak">
+<svg id="baglar" aria-hidden="true"><path id="bag" pathLength="1"></path></svg>
+<div class="nk" id="ben" style="left:28%;top:46%" aria-hidden="true"><span>Gökhan</span></div>
+<button type="button" class="birak" id="birak">noktanı bırak</button>
+<p class="ipucu" id="ipucu">Gökyüzünde bir yere dokun, noktanı bırak.</p>
+</div>
+
+<style>
+.kanallar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:40px 0 0}
+.kanal{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 24px;border-radius:20px;border:1px solid var(--rule);background:rgba(255,255,255,.03);transition:border-color .5s,background .5s,box-shadow .5s,transform .3s}
+.kanal:hover{color:var(--ink);transform:translateY(-3px);border-color:rgba(200,220,255,.55)}
+.kanal h3{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1.1}
+.kanal p{margin:0;font-size:14px;color:var(--soft)}
+.kanal i{position:absolute;right:22px;top:26px;width:8px;height:8px;border-radius:50%;background:var(--rule);transition:background .6s,box-shadow .6s}
+.acik .kanal{border-color:rgba(200,220,255,.4);background:rgba(160,195,255,.06)}
+.acik .kanal i{background:#eef4ff;box-shadow:0 0 12px 3px rgba(160,195,255,.6)}
+.not{margin:16px 0 0;font-size:13px;color:var(--soft)}
+</style>
+<section class="kanallar" id="kanallar" aria-label="Kanallar">
+<a class="kanal" href="#kanallar"><i></i><h3>WhatsApp</h3><p>En hızlı yol. Kısa bir merhaba yeter.</p></a>
+<a class="kanal" href="#kanallar"><i></i><h3>E-posta</h3><p>Uzun anlatılacak bir hikâye için.</p></a>
+<a class="kanal" href="#kanallar"><i></i><h3>Instagram</h3><p>Paylaşımların altından, mesajdan.</p></a>
+<a class="kanal" href="#kanallar"><i></i><h3>SMS</h3><p>İnternet yoksa da olur.</p></a>
+</section>
+<p class="not">Kanal bağlantıları yakında eklenecek.</p>
+
+<style>
+.saat{margin:96px 0 0;padding:40px 0 120px;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;align-items:end}
+.saat .buyuk{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(64px,10vw,140px);line-height:.9;letter-spacing:-.01em}
+.saat .buyuk small{font-size:.35em;color:var(--soft);margin-left:8px;font-style:italic}
+.saat p{margin:0;font-size:17px;line-height:1.6;max-width:40ch}
+.saat b{font-weight:500;color:var(--line)}
+</style>
+<section class="saat" aria-label="Cevap saati">
+<div class="buyuk" id="simdi">--:--<small>İstanbul</small></div>
+<div>
+<p>Mesajlara her sabah <b>09.00</b>’da dönüyorum. Türkiye saati.</p>
+<p id="kalan" style="color:var(--soft);margin-top:8px"></p>
+</div>
+</section>
+
+</div>
+<script>
+{
+  const alan = document.getElementById('alan');
+  const bag = document.getElementById('bag');
+  const svg = document.getElementById('baglar');
+  const ben = document.getElementById('ben');
+  const ipucu = document.getElementById('ipucu');
+  const kanallar = document.getElementById('kanallar');
+  let sen = null, nx = 0, ny = 0;
+  const ciz = () => {
+    if (!sen) return;
+    const w = alan.clientWidth, h = alan.clientHeight;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const ax = w * 0.28, ay = h * 0.46, bx = nx * w, by = ny * h;
+    const mx = (ax + bx) / 2, my = Math.min(ay, by) - Math.abs(bx - ax) * 0.25 - 30;
+    bag.setAttribute('d', `M${ax},${ay} Q${mx},${my} ${bx},${by}`);
+  };
+  const birak = (x, y) => {
+    nx = Math.min(.95, Math.max(.05, x)); ny = Math.min(.9, Math.max(.1, y));
+    if (Math.hypot((nx - .28) * alan.clientWidth, (ny - .46) * alan.clientHeight) < 60) nx = Math.min(.9, nx + .3);
+    if (!sen) {
+      sen = document.createElement('div');
+      sen.className = 'nk sen';
+      sen.setAttribute('aria-hidden', 'true');
+      sen.innerHTML = '<span>sen</span>';
+      alan.appendChild(sen);
+    }
+    alan.classList.remove('bagli');
+    sen.style.left = nx * 100 + '%'; sen.style.top = ny * 100 + '%';
+    ciz();
+    void bag.getBoundingClientRect();
+    requestAnimationFrame(() => alan.classList.add('bagli'));
+    ipucu.textContent = 'Bağlandık. Şimdi yaz.';
+    kanallar.classList.add('acik');
+  };
+  alan.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    const r = alan.getBoundingClientRect();
+    birak((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+  document.getElementById('birak').addEventListener('click', () => birak(.55 + Math.random() * .35, .2 + Math.random() * .55));
+  new ResizeObserver(ciz).observe(alan);
+
+  const simdi = document.getElementById('simdi');
+  const kalan = document.getElementById('kalan');
+  const saat = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const h = +p.hour, m = +p.minute;
+    simdi.firstChild.nodeValue = `${p.hour}:${p.minute}`;
+    let fark = (9 * 60) - (h * 60 + m);
+    if (fark <= 0) fark += 24 * 60;
+    const sa = Math.floor(fark / 60), dk = fark % 60;
+    kalan.textContent = `Bir sonraki cevap saatine ${sa ? sa + ' saat ' : ''}${dk} dakika var.`;
+  };
+  saat();
+  setInterval(saat, 20000);
+}
+</script>
+<script>
+{
+  let s = 7;
+  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  document.getElementById('gok').innerHTML = Array.from({ length: 160 }, (_, i) => {
+    const b = (0.6 + r() * 1.6).toFixed(1);
+    return `<span${i % 4 ? '' : ' class="t"'} style="left:${(r() * 100).toFixed(2)}%;top:${(r() * 100).toFixed(2)}%;width:${b}px;height:${b}px;opacity:${(0.25 + r() * 0.65).toFixed(2)};animation-delay:-${(r() * 4).toFixed(1)}s"></span>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
